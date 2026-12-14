@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discrete Mathematics: Unit 5 Question Bank (Q10 & Q11)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <!-- KaTeX for crisp math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+    <style>
+        /* Smooth transitions and custom scrollbar */
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .svg-graph text {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .paper-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen">
+
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">
+                            Unit V • Graph Theory
+                        </span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">9 Exam Papers • 18 Questions</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+                        Discrete Mathematics: Q10 &amp; Q11 Question Bank
+                    </h1>
+                </div>
+
+                <!-- Controls: Search, Print & Theme Toggle -->
+                <div class="flex items-center gap-2.5">
+                    <div class="relative flex-1 sm:w-64">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="searchInput" type="text" placeholder="Search Kruskal, Euler, DFS..."
+                            class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    </div>
+
+                    <button onclick="window.print()" title="Print / Save as PDF"
+                        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                    </button>
+
+                    <button id="themeToggle" title="Toggle Dark/Light Mode"
+                        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+                        <!-- Sun icon (shown in dark mode) -->
+                        <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <!-- Moon icon (shown in light mode) -->
+                        <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Topic Filter Tabs -->
+            <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto pt-3 pb-1 no-scrollbar">
+                <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-indigo-600 text-white shadow-sm transition">
+                    All Papers (9)
+                </button>
+                <button data-filter="mst" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+                    MST: Prim's &amp; Kruskal's
+                </button>
+                <button data-filter="planar" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+                    Planar &amp; Euler's Formula
+                </button>
+                <button data-filter="traversal" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+                    Traversals: DFS &amp; BFS
+                </button>
+                <button data-filter="chromatic" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+                    Chromatic Number &amp; Graph Theory
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <!-- Active Filter Status Bar -->
+        <div class="flex items-center justify-between mb-6 text-sm text-slate-500 dark:text-slate-400 no-print">
+            <span id="resultCount">Showing all 9 question papers</span>
+            <button id="resetFiltersBtn" class="hidden text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Reset filters</button>
+        </div>
+
+        <!-- Question Papers Grid -->
+        <div id="papersContainer" class="space-y-8">
+
+            <!-- =========================================================================
+                 PAPER 1: DM- set 1.doc
+            ========================================================================= -->
+            <article class="paper-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                     data-topics="planar chromatic">
+                <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">1</span>
+                            <h2 class="font-mono text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400">DM- set 1.doc</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            CODE: GR20A2069 • GR 20 • SET-1 • II B.Tech I Sem Regular Examinations, February/March 2022
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">Euler's Formula</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/60">Hamiltonian &amp; Chromatic</span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Q10 -->
+                    <div class="question-item" data-qtopics="planar">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3">
+                                <span class="font-bold text-slate-900 dark:text-white">10.</span>
+                                <p class="text-slate-700 dark:text-slate-200 leading-relaxed">
+                                    If $G$ is a connected planar graph, then prove that $|V| - |E| + |R| = 2$.
+                                </p>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                        <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">OR</span>
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-item" data-qtopics="chromatic">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">11.</span>
+                                <div class="space-y-2.5 w-full text-slate-700 dark:text-slate-200">
+                                    <p><strong class="text-slate-900 dark:text-white">(a)</strong> Show that $K_{m,n}$ is not a Hamiltonian Graph when $m+n$ is odd.</p>
+                                    <div>
+                                        <p><strong class="text-slate-900 dark:text-white">(b)</strong> Prove that the chromatic number of a cycle with $n$ vertices ($C_n$) is:</p>
+                                        <ul class="list-none pl-6 mt-1 space-y-1 text-sm sm:text-base">
+                                            <li>(i) $2$ if $n$ is even</li>
+                                            <li>(ii) $3$ if $n$ is odd</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- =========================================================================
+                 PAPER 2: DM Set 1 GR20 Regular.docx
+            ========================================================================= -->
+            <article class="paper-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                     data-topics="traversal chromatic planar mst">
+                <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">2</span>
+                            <h2 class="font-mono text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400">DM Set 1 GR20 Regular.docx</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            GR 20 • SET-1 • II B.Tech I Sem Regular Examinations, February/March 2023
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/60">BFS &amp; Isomorphism</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Kruskal's MST</span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Q10 -->
+                    <div class="question-item" data-qtopics="traversal chromatic">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">10.</span>
+                                <div class="space-y-3 w-full text-slate-700 dark:text-slate-200">
+                                    <p><strong class="text-slate-900 dark:text-white">(a)</strong> Find a spanning tree with vertex ordering <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">abcdefghijk</code> using Breadth First Search algorithm for the following non-directed graph $G$.</p>
+                                    <p><strong class="text-slate-900 dark:text-white">(b)</strong> Test whether the given graphs $G$ and $G'$ are isomorphic or not.</p>
+                                    <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-xs text-amber-800 dark:text-amber-300 flex items-center gap-2">
+                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        <span>Note: The embedded figure images for Q10(a) and Q10(b) were omitted in the original source <code>.docx</code> file.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                        <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">OR</span>
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-item" data-qtopics="planar mst">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">11.</span>
+                                <div class="space-y-3 w-full text-slate-700 dark:text-slate-200">
+                                    <p><strong class="text-slate-900 dark:text-white">(a)</strong> If $G$ is a connected planar graph, then prove that $|V| - |E| + |R| = 2$ (Euler's formula).</p>
+                                    <div>
+                                        <p><strong class="text-slate-900 dark:text-white">(b)</strong> Calculate the minimum weight of the spanning tree for the following graph using Kruskal’s Algorithm:</p>
+                                        <!-- SVG Diagram for Paper 2 Q11(b) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-md h-auto" viewBox="0 0 420 220">
+                                                <!-- Edges -->
+                                                <g stroke="#64748b" stroke-width="2">
+                                                    <line x1="120" y1="40" x2="300" y2="40"/> <!-- v1-v2 -->
+                                                    <line x1="120" y1="40" x2="45" y2="110"/> <!-- v1-v3 -->
+                                                    <line x1="120" y1="40" x2="210" y2="110"/> <!-- v1-v4 -->
+                                                    <line x1="300" y1="40" x2="210" y2="110"/> <!-- v2-v4 -->
+                                                    <line x1="300" y1="40" x2="375" y2="110"/> <!-- v2-v5 -->
+                                                    <line x1="45" y1="110" x2="210" y2="110"/> <!-- v3-v4 -->
+                                                    <line x1="45" y1="110" x2="120" y2="180"/> <!-- v3-v6 -->
+                                                    <line x1="210" y1="110" x2="375" y2="110"/> <!-- v4-v5 -->
+                                                    <line x1="210" y1="110" x2="120" y2="180"/> <!-- v4-v6 -->
+                                                    <line x1="210" y1="110" x2="300" y2="180"/> <!-- v4-v7 -->
+                                                    <line x1="375" y1="110" x2="300" y2="180"/> <!-- v5-v7 -->
+                                                    <line x1="120" y1="180" x2="300" y2="180"/> <!-- v6-v7 -->
+                                                </g>
+                                                <!-- Edge Weights -->
+                                                <g font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                                                    <rect x="200" y="29" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="210" y="38" class="fill-indigo-600 dark:fill-indigo-400">2</text>
+
+                                                    <rect x="68" y="64" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="78" y="73" class="fill-indigo-600 dark:fill-indigo-400">4</text>
+
+                                                    <rect x="155" y="66" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="165" y="75" class="fill-indigo-600 dark:fill-indigo-400">1</text>
+
+                                                    <rect x="245" y="66" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="255" y="75" class="fill-indigo-600 dark:fill-indigo-400">3</text>
+
+                                                    <rect x="330" y="64" width="24" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="342" y="73" class="fill-indigo-600 dark:fill-indigo-400">10</text>
+
+                                                    <rect x="118" y="101" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="128" y="110" class="fill-indigo-600 dark:fill-indigo-400">2</text>
+
+                                                    <rect x="68" y="138" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="78" y="147" class="fill-indigo-600 dark:fill-indigo-400">5</text>
+
+                                                    <rect x="282" y="101" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="292" y="110" class="fill-indigo-600 dark:fill-indigo-400">7</text>
+
+                                                    <rect x="155" y="136" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="165" y="145" class="fill-indigo-600 dark:fill-indigo-400">8</text>
+
+                                                    <rect x="245" y="136" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="255" y="145" class="fill-indigo-600 dark:fill-indigo-400">4</text>
+
+                                                    <rect x="330" y="138" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="342" y="147" class="fill-indigo-600 dark:fill-indigo-400">6</text>
+
+                                                    <rect x="200" y="171" width="20" height="18" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="210" y="180" class="fill-indigo-600 dark:fill-indigo-400">1</text>
+                                                </g>
+                                                <!-- Vertices -->
+                                                <g stroke="#1e293b" stroke-width="2" class="fill-white dark:fill-slate-800 dark:stroke-slate-300">
+                                                    <circle cx="120" cy="40" r="16"/>
+                                                    <circle cx="300" cy="40" r="16"/>
+                                                    <circle cx="45" cy="110" r="16"/>
+                                                    <circle cx="210" cy="110" r="16"/>
+                                                    <circle cx="375" cy="110" r="16"/>
+                                                    <circle cx="120" cy="180" r="16"/>
+                                                    <circle cx="300" cy="180" r="16"/>
+                                                </g>
+                                                <g font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central" class="fill-slate-900 dark:fill-white">
+                                                    <text x="120" y="40">v₁</text>
+                                                    <text x="300" y="40">v₂</text>
+                                                    <text x="45" y="110">v₃</text>
+                                                    <text x="210" y="110">v₄</text>
+                                                    <text x="375" y="110">v₅</text>
+                                                    <text x="120" y="180">v₆</text>
+                                                    <text x="300" y="180">v₇</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- =========================================================================
+                 PAPER 3: gr18 DM SET2 rdy.docx
+            ========================================================================= -->
+            <article class="paper-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                     data-topics="mst traversal chromatic">
+                <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">3</span>
+                            <h2 class="font-mono text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400">gr18 DM SET2 rdy.docx</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            GR 18 • SET-2 • II B.Tech I Sem Supplementary Examinations, July/August 2024
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Prim's MST</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/60">DFS &amp; Chromatic</span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Q10 -->
+                    <div class="question-item" data-qtopics="mst chromatic">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">10.</span>
+                                <div class="space-y-3 w-full text-slate-700 dark:text-slate-200">
+                                    <div>
+                                        <p><strong class="text-slate-900 dark:text-white">(a)</strong> Calculate the minimum weight of the spanning tree for the following graph using Prim's Algorithm:</p>
+                                        <!-- SVG Diagram for Paper 3 Q10(a) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-md h-auto" viewBox="0 0 420 220">
+                                                <!-- Edges -->
+                                                <g stroke="#64748b" stroke-width="2">
+                                                    <line x1="65" y1="155" x2="135" y2="45"/> <!-- A-B -->
+                                                    <line x1="65" y1="155" x2="180" y2="155"/> <!-- A-C -->
+                                                    <line x1="135" y1="45" x2="180" y2="155"/> <!-- B-C -->
+                                                    <line x1="135" y1="45" x2="265" y2="45"/> <!-- B-D -->
+                                                    <line x1="180" y1="155" x2="265" y2="45"/> <!-- C-D -->
+                                                    <line x1="180" y1="155" x2="265" y2="115"/> <!-- C-E -->
+                                                    <line x1="180" y1="155" x2="265" y2="180"/> <!-- C-F -->
+                                                    <line x1="265" y1="45" x2="265" y2="115"/> <!-- D-E -->
+                                                    <line x1="265" y1="45" x2="355" y2="145"/> <!-- D-G -->
+                                                    <line x1="265" y1="115" x2="265" y2="180"/> <!-- E-F -->
+                                                    <line x1="265" y1="115" x2="355" y2="145"/> <!-- E-G -->
+                                                    <line x1="265" y1="180" x2="355" y2="145"/> <!-- F-G -->
+                                                </g>
+                                                <!-- Edge Weights -->
+                                                <g font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                                                    <rect x="86" y="92" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="95" y="100" class="fill-indigo-600 dark:fill-indigo-400">3</text>
+
+                                                    <rect x="114" y="147" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="123" y="155" class="fill-indigo-600 dark:fill-indigo-400">6</text>
+
+                                                    <rect x="148" y="92" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="157" y="100" class="fill-indigo-600 dark:fill-indigo-400">2</text>
+
+                                                    <rect x="191" y="37" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="200" y="45" class="fill-indigo-600 dark:fill-indigo-400">4</text>
+
+                                                    <rect x="212" y="90" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="221" y="98" class="fill-indigo-600 dark:fill-indigo-400">1</text>
+
+                                                    <rect x="216" y="126" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="225" y="134" class="fill-indigo-600 dark:fill-indigo-400">4</text>
+
+                                                    <rect x="213" y="161" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="222" y="169" class="fill-indigo-600 dark:fill-indigo-400">2</text>
+
+                                                    <rect x="256" y="73" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="265" y="81" class="fill-indigo-600 dark:fill-indigo-400">2</text>
+
+                                                    <rect x="306" y="88" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="315" y="96" class="fill-indigo-600 dark:fill-indigo-400">4</text>
+
+                                                    <rect x="256" y="140" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="265" y="148" class="fill-indigo-600 dark:fill-indigo-400">2</text>
+
+                                                    <rect x="303" y="122" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="312" y="130" class="fill-indigo-600 dark:fill-indigo-400">1</text>
+
+                                                    <rect x="303" y="156" width="18" height="16" rx="4" class="fill-slate-50 dark:fill-slate-950"/>
+                                                    <text x="312" y="164" class="fill-indigo-600 dark:fill-indigo-400">1</text>
+                                                </g>
+                                                <!-- Vertices -->
+                                                <g stroke="#1e293b" stroke-width="2" class="fill-white dark:fill-slate-800 dark:stroke-slate-300">
+                                                    <circle cx="65" cy="155" r="15"/>
+                                                    <circle cx="135" cy="45" r="15"/>
+                                                    <circle cx="180" cy="155" r="15"/>
+                                                    <circle cx="265" cy="45" r="15"/>
+                                                    <circle cx="265" cy="115" r="15"/>
+                                                    <circle cx="265" cy="180" r="15"/>
+                                                    <circle cx="355" cy="145" r="15"/>
+                                                </g>
+                                                <g font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central" class="fill-slate-900 dark:fill-white">
+                                                    <text x="65" y="155">A</text>
+                                                    <text x="135" y="45">B</text>
+                                                    <text x="180" y="155">C</text>
+                                                    <text x="265" y="45">D</text>
+                                                    <text x="265" y="115">E</text>
+                                                    <text x="265" y="180">F</text>
+                                                    <text x="355" y="145">G</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <p><strong class="text-slate-900 dark:text-white">(b)</strong> State the Sum of degrees theorem and find $N$ value when a graph has $N$ vertices of degree $1$, $2$ vertices of degree $2$, $4$ vertices of degree $3$, and $3$ vertices of degree $4$.</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                        <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">OR</span>
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-item" data-qtopics="traversal chromatic">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">11.</span>
+                                <div class="space-y-3 w-full text-slate-700 dark:text-slate-200">
+                                    <div>
+                                        <p><strong class="text-slate-900 dark:text-white">(a)</strong> Trace the step by step procedure to implement DFS for the following graph:</p>
+                                        <!-- SVG Diagram for Paper 3 Q11(a) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-sm h-auto" viewBox="0 0 340 215">
+                                                <g stroke="#64748b" stroke-width="2" fill="none">
+                                                    <line x1="185" y1="30" x2="115" y2="95"/> <!-- A-B -->
+                                                    <line x1="185" y1="30" x2="185" y2="95"/> <!-- A-C -->
+                                                    <line x1="185" y1="30" x2="265" y2="95"/> <!-- A-E -->
+                                                    <line x1="115" y1="95" x2="55" y2="160"/> <!-- B-D -->
+                                                    <line x1="115" y1="95" x2="125" y2="160"/> <!-- B-F -->
+                                                    <line x1="185" y1="95" x2="185" y2="160"/> <!-- C-G -->
+                                                    <polyline points="125,160 125,198 265,198 265,95"/> <!-- F-E -->
+                                                </g>
+                                                <g stroke="#1e293b" stroke-width="2" class="fill-white dark:fill-slate-800 dark:stroke-slate-300">
+                                                    <circle cx="185" cy="30" r="16"/>
+                                                    <circle cx="115" cy="95" r="16"/>
+                                                    <circle cx="185" cy="95" r="16"/>
+                                                    <circle cx="265" cy="95" r="16"/>
+                                                    <circle cx="55" cy="160" r="16"/>
+                                                    <circle cx="125" cy="160" r="16"/>
+                                                    <circle cx="185" cy="160" r="16"/>
+                                                </g>
+                                                <g font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central" class="fill-slate-900 dark:fill-white">
+                                                    <text x="185" y="30">A</text>
+                                                    <text x="115" y="95">B</text>
+                                                    <text x="185" y="95">C</text>
+                                                    <text x="265" y="95">E</text>
+                                                    <text x="55" y="160">D</text>
+                                                    <text x="125" y="160">F</text>
+                                                    <text x="185" y="160">G</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <p><strong class="text-slate-900 dark:text-white">(b)</strong> What is the Chromatic Number of $C_n$, $K_n$, and $K_{m,n}$?</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- =========================================================================
+                 PAPER 4: gr20 DM Set 2 rdy.doc
+            ========================================================================= -->
+            <article class="paper-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                     data-topics="chromatic mst">
+                <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">4</span>
+                            <h2 class="font-mono text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400">gr20 DM Set 2 rdy.doc</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            CODE: GR20A2069 • GR 20 • SET-2 • II B.Tech I Sem Supplementary Examinations, July/August 2024
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/60">Eulerian &amp; Hamiltonian</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Prim's MST</span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Q10 -->
+                    <div class="question-item" data-qtopics="chromatic mst">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">10.</span>
+                                <div class="space-y-2.5 w-full text-slate-700 dark:text-slate-200">
+                                    <p><strong class="text-slate-900 dark:text-white">(a)</strong> Does there exist an Eulerian graph with an even number of vertices and an odd number of edges? Draw such a graph if it exists. Can a graph exist with $15$ vertices, each of degree five?</p>
+                                    <p><strong class="text-slate-900 dark:text-white">(b)</strong> Find the number of spanning trees in $K_{2,3}$. Draw them.</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                        <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">OR</span>
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-item" data-qtopics="chromatic mst">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">11.</span>
+                                <div class="space-y-3 w-full text-slate-700 dark:text-slate-200">
+                                    <p><strong class="text-slate-900 dark:text-white">(a)</strong> Give an example of a graph which is Hamiltonian but not Eulerian. How many vertices are needed to construct a graph with $7$ edges in which each vertex is of degree $2$?</p>
+                                    <div>
+                                        <p><strong class="text-slate-900 dark:text-white">(b)</strong> Define minimal spanning tree. Using Prim's algorithm, find a minimal spanning tree for the following weighted graph:</p>
+                                        <!-- SVG Diagram for Paper 4 Q11(b) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-md h-auto" viewBox="0 0 430 225">
+                                                <!-- Edges -->
+                                                <g stroke="#64748b" stroke-width="2">
+                                                    <line x1="125" y1="35" x2="295" y2="35"/> <!-- A-B (155) -->
+                                                    <line x1="125" y1="35" x2="205" y2="110"/> <!-- A-D (145) -->
+                                                    <line x1="125" y1="35" x2="55" y2="110"/> <!-- A-G (120) -->
+                                                    <line x1="295" y1="35" x2="365" y2="110"/> <!-- B-C (145) -->
+                                                    <line x1="205" y1="110" x2="365" y2="110"/> <!-- D-C (150) -->
+                                                    <line x1="365" y1="110" x2="285" y2="185"/> <!-- C-E (95) -->
+                                                    <line x1="205" y1="110" x2="125" y2="185"/> <!-- D-F (100) -->
+                                                    <line x1="125" y1="185" x2="285" y2="185"/> <!-- F-E (150) -->
+                                                    <line x1="55" y1="110" x2="125" y2="185"/> <!-- G-F (140) -->
+                                                    <line x1="55" y1="185" x2="125" y2="185"/> <!-- H-F (150) -->
+                                                    <line x1="55" y1="110" x2="55" y2="185"/> <!-- G-H (160) -->
+                                                </g>
+                                                <!-- Edge Weights -->
+                                                <g font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                                                    <text x="210" y="23" class="fill-indigo-600 dark:fill-indigo-400">155</text>
+                                                    <text x="180" y="65" class="fill-indigo-600 dark:fill-indigo-400">145</text>
+                                                    <text x="76" y="65" class="fill-indigo-600 dark:fill-indigo-400">120</text>
+                                                    <text x="345" y="65" class="fill-indigo-600 dark:fill-indigo-400">145</text>
+                                                    <text x="285" y="99" class="fill-indigo-600 dark:fill-indigo-400">150</text>
+                                                    <text x="338" y="155" class="fill-indigo-600 dark:fill-indigo-400">95</text>
+                                                    <text x="182" y="155" class="fill-indigo-600 dark:fill-indigo-400">100</text>
+                                                    <text x="205" y="198" class="fill-indigo-600 dark:fill-indigo-400">150</text>
+                                                    <text x="103" y="140" class="fill-indigo-600 dark:fill-indigo-400">140</text>
+                                                    <text x="90" y="198" class="fill-indigo-600 dark:fill-indigo-400">150</text>
+                                                    <text x="37" y="148" class="fill-indigo-600 dark:fill-indigo-400">160</text>
+                                                </g>
+                                                <!-- Vertices (Solid dots) -->
+                                                <g class="fill-slate-900 dark:fill-white">
+                                                    <circle cx="125" cy="35" r="4.5"/>
+                                                    <circle cx="295" cy="35" r="4.5"/>
+                                                    <circle cx="365" cy="110" r="4.5"/>
+                                                    <circle cx="205" cy="110" r="4.5"/>
+                                                    <circle cx="285" cy="185" r="4.5"/>
+                                                    <circle cx="125" cy="185" r="4.5"/>
+                                                    <circle cx="55" cy="110" r="4.5"/>
+                                                    <circle cx="55" cy="185" r="4.5"/>
+                                                </g>
+                                                <!-- Vertex Labels -->
+                                                <g font-size="13" font-weight="700" class="fill-slate-900 dark:fill-white">
+                                                    <text x="125" y="22" text-anchor="middle">A</text>
+                                                    <text x="295" y="22" text-anchor="middle">B</text>
+                                                    <text x="378" y="114" text-anchor="start">C</text>
+                                                    <text x="193" y="114" text-anchor="end">D</text>
+                                                    <text x="285" y="203" text-anchor="middle">E</text>
+                                                    <text x="125" y="203" text-anchor="middle">F</text>
+                                                    <text x="42" y="114" text-anchor="end">G</text>
+                                                    <text x="50" y="203" text-anchor="middle">H</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- =========================================================================
+                 PAPER 5: GR22_DM_SET2 rdy.doc
+            ========================================================================= -->
+            <article class="paper-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                     data-topics="traversal chromatic">
+                <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">5</span>
+                            <h2 class="font-mono text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400">GR22_DM_SET2 rdy.doc</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            CODE: GR22A2075 • GR 22 • SET-2 • II B.Tech II Sem Regular Examinations, July/August 2024
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/60">DFS Algorithm</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/60">Euler Circuit</span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Q10 -->
+                    <div class="question-item" data-qtopics="traversal">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">10.</span>
+                                <div class="space-y-2.5 w-full text-slate-700 dark:text-slate-200">
+                                    <div class="flex justify-between gap-4">
+                                        <p><strong class="text-slate-900 dark:text-white">(a)</strong> Write an algorithm for depth first search trees.</p>
+                                        <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[8M]</span>
+                                    </div>
+                                    <div class="flex justify-between gap-4">
+                                        <p><strong class="text-slate-900 dark:text-white">(b)</strong> Describe the applications and efficiency levels of DFS traversal.</p>
+                                        <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[2M]</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                        <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">OR</span>
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-item" data-qtopics="chromatic">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3">
+                                <span class="font-bold text-slate-900 dark:text-white">11.</span>
+                                <p class="text-slate-700 dark:text-slate-200 leading-relaxed">
+                                    Describe an algorithm or method for constructing Euler Circuit in directed and non-directed graph?
+                                </p>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- =========================================================================
+                 PAPER 6: GR22_SET2 DM rdy.doc
+            ========================================================================= -->
+            <article class="paper-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                     data-topics="chromatic planar mst">
+                <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">6</span>
+                            <h2 class="font-mono text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400">GR22_SET2 DM rdy.doc</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            CODE: GR22A2075 • GR 22 • SET-2 • II B.Tech I Sem Supplementary Examinations, July/August 2024
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">Euler's Formula</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Kruskal's Algorithm</span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Q10 -->
+                    <div class="question-item" data-qtopics="chromatic planar">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">10.</span>
+                                <div class="space-y-2.5 w-full text-slate-700 dark:text-slate-200">
+                                    <div>
+                                        <p><strong class="text-slate-900 dark:text-white">(a)</strong> Explain the following with example:</p>
+                                        <ul class="list-none pl-6 mt-1 space-y-1 text-sm sm:text-base">
+                                            <li>(i) Complete graph</li>
+                                            <li>(ii) Bipartite graph</li>
+                                            <li>(iii) Complete Bipartite graph</li>
+                                        </ul>
+                                    </div>
+                                    <p><strong class="text-slate-900 dark:text-white">(b)</strong> If $G$ is a planar connected graph with $n$ vertices, $m$ edges, and $r$ regions, then show that $r + n - m = 2$.</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                        <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">OR</span>
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-item" data-qtopics="mst chromatic">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">11.</span>
+                                <div class="space-y-2.5 w-full text-slate-700 dark:text-slate-200">
+                                    <p><strong class="text-slate-900 dark:text-white">(a)</strong> What is Spanning Tree? Explain Kruskal's Algorithm for Spanning Tree with suitable example.</p>
+                                    <p><strong class="text-slate-900 dark:text-white">(b)</strong> If $G$ is a simple graph with $n$ vertices in which the degree of every vertex is at least $\dfrac{n - 1}{2}$, then prove that $G$ is connected.</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- =========================================================================
+                 PAPER 7: GR22_SET4 DM.doc
+            ========================================================================= -->
+            <article class="paper-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                     data-topics="planar mst traversal">
+                <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">7</span>
+                            <h2 class="font-mono text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400">GR22_SET4 DM.doc</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            CODE: GR22A2075 • GR 22 • SET-4 • II B.Tech I Sem Regular Examinations, January/February 2024
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">Planar &amp; Euler</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/60">DFS &amp; Kruskal's</span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Q10 -->
+                    <div class="question-item" data-qtopics="planar mst">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">10.</span>
+                                <div class="space-y-2.5 w-full text-slate-700 dark:text-slate-200">
+                                    <p><strong class="text-slate-900 dark:text-white">(a)</strong> Prove that the complete graph $K_n$ is planar if $n \le 4$.</p>
+                                    <p><strong class="text-slate-900 dark:text-white">(b)</strong> What is Spanning Tree? Explain Kruskal's Algorithm for Spanning Tree with suitable example.</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                        <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">OR</span>
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-item" data-qtopics="traversal planar">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">11.</span>
+                                <div class="space-y-2.5 w-full text-slate-700 dark:text-slate-200">
+                                    <p><strong class="text-slate-900 dark:text-white">(a)</strong> Write DFS algorithm and explain it with example.</p>
+                                    <p><strong class="text-slate-900 dark:text-white">(b)</strong> State and prove Euler's formula.</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">[10M]</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- =========================================================================
+                 PAPER 8: R17 DM SET2 rdy.doc
+            ========================================================================= -->
+            <article class="paper-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                     data-topics="mst traversal chromatic">
+                <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">8</span>
+                            <h2 class="font-mono text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400">R17 DM SET2 rdy.doc</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            CODE: GR18A2067 • GR 18 • SET-2 • II B.Tech I Sem Supplementary Examinations, January/February 2024
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Prim's &amp; Kruskal's</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/60">DFS &amp; Graph Colouring</span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Q10 -->
+                    <div class="question-item" data-qtopics="mst traversal">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">10.</span>
+                                <div class="space-y-5 w-full text-slate-700 dark:text-slate-200">
+                                    <!-- Q10(a) -->
+                                    <div>
+                                        <div class="flex justify-between gap-4">
+                                            <p><strong class="text-slate-900 dark:text-white">(a)</strong> Apply Prim’s algorithm to determine a minimal spanning tree for the weighted graph shown below:</p>
+                                            <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[5M]</span>
+                                        </div>
+                                        <!-- SVG Diagram for Paper 8 Q10(a) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-sm h-auto" viewBox="0 0 360 190">
+                                                <g stroke="#64748b" stroke-width="2">
+                                                    <line x1="50" y1="155" x2="120" y2="40"/> <!-- A-B (4) -->
+                                                    <line x1="120" y1="40" x2="240" y2="40"/> <!-- B-C (3) -->
+                                                    <line x1="240" y1="40" x2="310" y2="155"/> <!-- C-D (6) -->
+                                                    <line x1="310" y1="155" x2="180" y2="155"/> <!-- D-E (7) -->
+                                                    <line x1="180" y1="155" x2="50" y2="155"/> <!-- E-A (5) -->
+                                                    <line x1="120" y1="40" x2="180" y2="155"/> <!-- B-E (1) -->
+                                                    <line x1="240" y1="40" x2="180" y2="155"/> <!-- C-E (2) -->
+                                                    <line x1="120" y1="40" x2="310" y2="155"/> <!-- B-D (6) -->
+                                                </g>
+                                                <g font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                                                    <text x="72" y="92" class="fill-indigo-600 dark:fill-indigo-400">4</text>
+                                                    <text x="180" y="27" class="fill-indigo-600 dark:fill-indigo-400">3</text>
+                                                    <text x="288" y="92" class="fill-indigo-600 dark:fill-indigo-400">6</text>
+                                                    <text x="245" y="170" class="fill-indigo-600 dark:fill-indigo-400">7</text>
+                                                    <text x="115" y="170" class="fill-indigo-600 dark:fill-indigo-400">5</text>
+                                                    <text x="138" y="102" class="fill-indigo-600 dark:fill-indigo-400">1</text>
+                                                    <text x="200" y="92" class="fill-indigo-600 dark:fill-indigo-400">2</text>
+                                                    <text x="202" y="75" class="fill-indigo-600 dark:fill-indigo-400">6</text>
+                                                </g>
+                                                <g class="fill-slate-900 dark:fill-white">
+                                                    <circle cx="50" cy="155" r="4"/>
+                                                    <circle cx="120" cy="40" r="4"/>
+                                                    <circle cx="240" cy="40" r="4"/>
+                                                    <circle cx="310" cy="155" r="4"/>
+                                                    <circle cx="180" cy="155" r="4"/>
+                                                </g>
+                                                <g font-size="13" font-weight="700" class="fill-slate-900 dark:fill-white">
+                                                    <text x="36" y="160" text-anchor="end">A</text>
+                                                    <text x="115" y="26" text-anchor="middle">B</text>
+                                                    <text x="245" y="26" text-anchor="middle">C</text>
+                                                    <text x="322" y="160" text-anchor="start">D</text>
+                                                    <text x="180" y="175" text-anchor="middle">E</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- Q10(b) -->
+                                    <div>
+                                        <div class="flex justify-between gap-4">
+                                            <p><strong class="text-slate-900 dark:text-white">(b)</strong> Construct DFS for the above Graph:</p>
+                                            <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[5M]</span>
+                                        </div>
+                                        <!-- SVG Diagram for Paper 8 Q10(b) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-lg h-auto" viewBox="0 0 460 195">
+                                                <g stroke="#64748b" stroke-width="2" fill="none">
+                                                    <polyline points="40,70 95,30 155,30 155,95 220,95 290,95 360,95 360,30 290,30 220,30 220,95"/>
+                                                    <polyline points="40,70 95,95 95,30"/>
+                                                    <line x1="95" y1="95" x2="155" y2="95"/>
+                                                    <polyline points="95,95 95,155 155,155 220,95"/>
+                                                    <line x1="290" y1="30" x2="220" y2="95"/>
+                                                    <line x1="290" y1="30" x2="290" y2="95"/>
+                                                    <line x1="220" y1="95" x2="290" y2="155"/>
+                                                </g>
+                                                <g class="fill-slate-900 dark:fill-white">
+                                                    <circle cx="40" cy="70" r="4.5"/>
+                                                    <circle cx="95" cy="30" r="4.5"/>
+                                                    <circle cx="155" cy="30" r="4.5"/>
+                                                    <circle cx="220" cy="30" r="4.5"/>
+                                                    <circle cx="290" cy="30" r="4.5"/>
+                                                    <circle cx="360" cy="30" r="4.5"/>
+                                                    <circle cx="95" cy="95" r="4.5"/>
+                                                    <circle cx="155" cy="95" r="4.5"/>
+                                                    <circle cx="220" cy="95" r="4.5"/>
+                                                    <circle cx="290" cy="95" r="4.5"/>
+                                                    <circle cx="360" cy="95" r="4.5"/>
+                                                    <circle cx="95" cy="155" r="4.5"/>
+                                                    <circle cx="155" cy="155" r="4.5"/>
+                                                    <circle cx="290" cy="155" r="4.5"/>
+                                                </g>
+                                                <g font-size="12" font-weight="700" class="fill-slate-900 dark:fill-white">
+                                                    <text x="28" y="74" text-anchor="end">a</text>
+                                                    <text x="95" y="18" text-anchor="middle">b</text>
+                                                    <text x="155" y="18" text-anchor="middle">c</text>
+                                                    <text x="220" y="18" text-anchor="middle">d</text>
+                                                    <text x="290" y="18" text-anchor="middle">e</text>
+                                                    <text x="360" y="18" text-anchor="middle">f</text>
+                                                    <text x="82" y="102" text-anchor="end">g</text>
+                                                    <text x="145" y="84" text-anchor="end">h</text>
+                                                    <text x="210" y="84" text-anchor="end">i</text>
+                                                    <text x="280" y="84" text-anchor="end">j</text>
+                                                    <text x="372" y="102" text-anchor="start">k</text>
+                                                    <text x="95" y="173" text-anchor="middle">l</text>
+                                                    <text x="155" y="173" text-anchor="middle">m</text>
+                                                    <text x="302" y="160" text-anchor="start">n</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                        <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">OR</span>
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-item" data-qtopics="mst chromatic">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">11.</span>
+                                <div class="space-y-5 w-full text-slate-700 dark:text-slate-200">
+                                    <!-- Q11(a) -->
+                                    <div>
+                                        <div class="flex justify-between gap-4">
+                                            <p><strong class="text-slate-900 dark:text-white">(a)</strong> Using Kruskal’s algorithm, find a minimal spanning tree for the weighted graph shown below:</p>
+                                            <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[5M]</span>
+                                        </div>
+                                        <!-- SVG Diagram for Paper 8 Q11(a) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-sm h-auto" viewBox="0 0 380 205">
+                                                <g stroke="#64748b" stroke-width="2">
+                                                    <line x1="65" y1="35" x2="215" y2="35"/> <!-- A-B (10) -->
+                                                    <line x1="215" y1="35" x2="325" y2="105"/> <!-- B-C (10) -->
+                                                    <line x1="325" y1="105" x2="215" y2="170"/> <!-- C-R (5) -->
+                                                    <line x1="65" y1="170" x2="215" y2="170"/> <!-- P-R (7) -->
+                                                    <line x1="65" y1="170" x2="145" y2="105"/> <!-- P-Q (12) -->
+                                                    <line x1="215" y1="35" x2="145" y2="105"/> <!-- B-Q (8) -->
+                                                    <line x1="215" y1="35" x2="215" y2="170"/> <!-- B-R (9) -->
+                                                    <line x1="65" y1="35" x2="145" y2="105"/> <!-- A-Q (11) -->
+                                                    <line x1="145" y1="105" x2="215" y2="170"/> <!-- Q-R (7) -->
+                                                </g>
+                                                <g font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                                                    <text x="140" y="23" class="fill-indigo-600 dark:fill-indigo-400">10</text>
+                                                    <text x="280" y="60" class="fill-indigo-600 dark:fill-indigo-400">10</text>
+                                                    <text x="280" y="148" class="fill-indigo-600 dark:fill-indigo-400">5</text>
+                                                    <text x="140" y="183" class="fill-indigo-600 dark:fill-indigo-400">7</text>
+                                                    <text x="92" y="132" class="fill-indigo-600 dark:fill-indigo-400">12</text>
+                                                    <text x="170" y="62" class="fill-indigo-600 dark:fill-indigo-400">8</text>
+                                                    <text x="226" y="102" class="fill-indigo-600 dark:fill-indigo-400">9</text>
+                                                    <text x="92" y="75" class="fill-indigo-600 dark:fill-indigo-400">11</text>
+                                                    <text x="170" y="145" class="fill-indigo-600 dark:fill-indigo-400">7</text>
+                                                </g>
+                                                <g class="fill-slate-900 dark:fill-white">
+                                                    <circle cx="65" cy="35" r="4"/>
+                                                    <circle cx="215" cy="35" r="4"/>
+                                                    <circle cx="325" cy="105" r="4"/>
+                                                    <circle cx="65" cy="170" r="4"/>
+                                                    <circle cx="145" cy="105" r="4"/>
+                                                    <circle cx="215" cy="170" r="4"/>
+                                                </g>
+                                                <g font-size="13" font-weight="700" class="fill-slate-900 dark:fill-white">
+                                                    <text x="52" y="38" text-anchor="end">A</text>
+                                                    <text x="225" y="26" text-anchor="start">B</text>
+                                                    <text x="336" y="109" text-anchor="start">C</text>
+                                                    <text x="54" y="185" text-anchor="end">P</text>
+                                                    <text x="155" y="100" text-anchor="start">Q</text>
+                                                    <text x="215" y="188" text-anchor="middle">R</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- Q11(b) -->
+                                    <div>
+                                        <div class="flex justify-between gap-4">
+                                            <p><strong class="text-slate-900 dark:text-white">(b)</strong> Apply the graph colouring concept to the below graph and hence determine the chromatic number of the graph:</p>
+                                            <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[5M]</span>
+                                        </div>
+                                        <!-- SVG Diagram for Paper 8 Q11(b) (K3,3 utility graph) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-sm h-auto" viewBox="0 0 380 210">
+                                                <g stroke="#64748b" stroke-width="2">
+                                                    <line x1="65" y1="105" x2="145" y2="45"/> <!-- a-b -->
+                                                    <line x1="145" y1="45" x2="235" y2="45"/> <!-- b-c -->
+                                                    <line x1="235" y1="45" x2="315" y2="105"/> <!-- c-d -->
+                                                    <line x1="315" y1="105" x2="235" y2="165"/> <!-- d-e -->
+                                                    <line x1="235" y1="165" x2="145" y2="165"/> <!-- e-f -->
+                                                    <line x1="145" y1="165" x2="65" y2="105"/> <!-- f-a -->
+                                                    <!-- Diagonals -->
+                                                    <line x1="65" y1="105" x2="315" y2="105"/> <!-- a-d -->
+                                                    <line x1="145" y1="45" x2="235" y2="165"/> <!-- b-e -->
+                                                    <line x1="235" y1="45" x2="145" y2="165"/> <!-- c-f -->
+                                                </g>
+                                                <g stroke="#1e293b" stroke-width="2" class="fill-white dark:fill-slate-800 dark:stroke-slate-300">
+                                                    <circle cx="65" cy="105" r="14"/>
+                                                    <circle cx="145" cy="45" r="14"/>
+                                                    <circle cx="235" cy="45" r="14"/>
+                                                    <circle cx="315" cy="105" r="14"/>
+                                                    <circle cx="235" cy="165" r="14"/>
+                                                    <circle cx="145" cy="165" r="14"/>
+                                                </g>
+                                                <g font-size="14" font-weight="800" class="fill-orange-500">
+                                                    <text x="42" y="109" text-anchor="end">a</text>
+                                                    <text x="145" y="22" text-anchor="middle">b</text>
+                                                    <text x="235" y="22" text-anchor="middle">c</text>
+                                                    <text x="338" y="109" text-anchor="start">d</text>
+                                                    <text x="235" y="195" text-anchor="middle">e</text>
+                                                    <text x="145" y="195" text-anchor="middle">f</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- =========================================================================
+                 PAPER 9: r20 DM Set 2 rdy.doc
+            ========================================================================= -->
+            <article class="paper-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                     data-topics="mst chromatic traversal">
+                <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">9</span>
+                            <h2 class="font-mono text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400">r20 DM Set 2 rdy.doc</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            CODE: GR20A2069 • GR 20 • SET-2 • II B.Tech I Sem Supplementary Examinations, January/February 2024
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Kruskal's &amp; Prim's</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/60">Four-Color &amp; DFS/BFS</span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Q10 -->
+                    <div class="question-item" data-qtopics="mst">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">10.</span>
+                                <div class="space-y-5 w-full text-slate-700 dark:text-slate-200">
+                                    <!-- Q10(a) -->
+                                    <div>
+                                        <div class="flex justify-between gap-4">
+                                            <p><strong class="text-slate-900 dark:text-white">(a)</strong> Apply Kruskal’s algorithm to determine a minimal spanning tree for the weighted graph shown below:</p>
+                                            <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[5M]</span>
+                                        </div>
+                                        <!-- SVG Diagram for Paper 9 Q10(a) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-sm h-auto" viewBox="0 0 380 205">
+                                                <g stroke="#64748b" stroke-width="2">
+                                                    <line x1="60" y1="105" x2="155" y2="45"/> <!-- A-B (6) -->
+                                                    <line x1="60" y1="105" x2="155" y2="165"/> <!-- A-P (6) -->
+                                                    <line x1="155" y1="45" x2="155" y2="165"/> <!-- B-P (5) -->
+                                                    <line x1="60" y1="105" x2="245" y2="35"/> <!-- A-C (8) -->
+                                                    <line x1="245" y1="35" x2="155" y2="165"/> <!-- C-P (7) -->
+                                                    <line x1="245" y1="35" x2="245" y2="170"/> <!-- C-Q (5) -->
+                                                    <line x1="155" y1="45" x2="245" y2="170"/> <!-- B-Q (10) -->
+                                                    <line x1="245" y1="35" x2="335" y2="115"/> <!-- C-R (3) -->
+                                                    <line x1="245" y1="170" x2="335" y2="115"/> <!-- Q-R (3) -->
+                                                </g>
+                                                <g font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                                                    <text x="98" y="66" class="fill-indigo-600 dark:fill-indigo-400">6</text>
+                                                    <text x="98" y="145" class="fill-indigo-600 dark:fill-indigo-400">6</text>
+                                                    <text x="144" y="105" class="fill-indigo-600 dark:fill-indigo-400">5</text>
+                                                    <text x="205" y="34" class="fill-indigo-600 dark:fill-indigo-400">8</text>
+                                                    <text x="215" y="62" class="fill-indigo-600 dark:fill-indigo-400">7</text>
+                                                    <text x="256" y="102" class="fill-indigo-600 dark:fill-indigo-400">5</text>
+                                                    <text x="208" y="136" class="fill-indigo-600 dark:fill-indigo-400">10</text>
+                                                    <text x="300" y="68" class="fill-indigo-600 dark:fill-indigo-400">3</text>
+                                                    <text x="300" y="152" class="fill-indigo-600 dark:fill-indigo-400">3</text>
+                                                </g>
+                                                <g class="fill-slate-900 dark:fill-white">
+                                                    <circle cx="60" cy="105" r="4"/>
+                                                    <circle cx="155" cy="45" r="4"/>
+                                                    <circle cx="245" cy="35" r="4"/>
+                                                    <circle cx="155" cy="165" r="4"/>
+                                                    <circle cx="245" cy="170" r="4"/>
+                                                    <circle cx="335" cy="115" r="4"/>
+                                                </g>
+                                                <g font-size="13" font-weight="700" class="fill-slate-900 dark:fill-white">
+                                                    <text x="48" y="109" text-anchor="end">A</text>
+                                                    <text x="155" y="31" text-anchor="middle">B</text>
+                                                    <text x="245" y="21" text-anchor="middle">C</text>
+                                                    <text x="155" y="183" text-anchor="middle">P</text>
+                                                    <text x="245" y="188" text-anchor="middle">Q</text>
+                                                    <text x="347" y="119" text-anchor="start">R</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- Q10(b) -->
+                                    <div>
+                                        <div class="flex justify-between gap-4">
+                                            <p><strong class="text-slate-900 dark:text-white">(b)</strong> Explain the minimum spanning tree for the following graph using Prim’s algorithm:</p>
+                                            <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[5M]</span>
+                                        </div>
+                                        <!-- SVG Diagram for Paper 9 Q10(b) (CLRS 9-vertex MST graph) -->
+                                        <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                                            <svg class="svg-graph w-full max-w-lg h-auto" viewBox="0 0 460 220">
+                                                <g stroke="#64748b" stroke-width="2">
+                                                    <line x1="45" y1="110" x2="125" y2="40"/> <!-- v0-v1 (4) -->
+                                                    <line x1="45" y1="110" x2="125" y2="180"/> <!-- v0-v8 (8) -->
+                                                    <line x1="125" y1="40" x2="230" y2="40"/> <!-- v1-v3 (8) -->
+                                                    <line x1="125" y1="40" x2="125" y2="180"/> <!-- v1-v8 (11) -->
+                                                    <line x1="230" y1="40" x2="180" y2="110"/> <!-- v3-v2 (2) -->
+                                                    <line x1="230" y1="40" x2="335" y2="40"/> <!-- v3-v4 (7) -->
+                                                    <line x1="230" y1="40" x2="335" y2="180"/> <!-- v3-v6 (4) -->
+                                                    <line x1="180" y1="110" x2="230" y2="180"/> <!-- v2-v7 (6) -->
+                                                    <line x1="180" y1="110" x2="125" y2="180"/> <!-- v2-v8 (7) -->
+                                                    <line x1="335" y1="40" x2="415" y2="110"/> <!-- v4-v5 (9) -->
+                                                    <line x1="335" y1="40" x2="335" y2="180"/> <!-- v4-v6 (14) -->
+                                                    <line x1="415" y1="110" x2="335" y2="180"/> <!-- v5-v6 (10) -->
+                                                    <line x1="335" y1="180" x2="230" y2="180"/> <!-- v6-v7 (2) -->
+                                                    <line x1="230" y1="180" x2="125" y2="180"/> <!-- v7-v8 (1) -->
+                                                </g>
+                                                <g font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                                                    <text x="76" y="65" class="fill-indigo-600 dark:fill-indigo-400">4</text>
+                                                    <text x="76" y="155" class="fill-indigo-600 dark:fill-indigo-400">8</text>
+                                                    <text x="178" y="27" class="fill-indigo-600 dark:fill-indigo-400">8</text>
+                                                    <text x="112" y="110" class="fill-indigo-600 dark:fill-indigo-400">11</text>
+                                                    <text x="195" y="70" class="fill-indigo-600 dark:fill-indigo-400">2</text>
+                                                    <text x="282" y="27" class="fill-indigo-600 dark:fill-indigo-400">7</text>
+                                                    <text x="292" y="102" class="fill-indigo-600 dark:fill-indigo-400">4</text>
+                                                    <text x="215" y="140" class="fill-indigo-600 dark:fill-indigo-400">6</text>
+                                                    <text x="163" y="152" class="fill-indigo-600 dark:fill-indigo-400">7</text>
+                                                    <text x="384" y="65" class="fill-indigo-600 dark:fill-indigo-400">9</text>
+                                                    <text x="348" y="110" class="fill-indigo-600 dark:fill-indigo-400">14</text>
+                                                    <text x="386" y="155" class="fill-indigo-600 dark:fill-indigo-400">10</text>
+                                                    <text x="282" y="193" class="fill-indigo-600 dark:fill-indigo-400">2</text>
+                                                    <text x="178" y="193" class="fill-indigo-600 dark:fill-indigo-400">1</text>
+                                                </g>
+                                                <g stroke="#1e293b" stroke-width="2" class="fill-white dark:fill-slate-800 dark:stroke-slate-300">
+                                                    <circle cx="45" cy="110" r="15"/>
+                                                    <circle cx="125" cy="40" r="15"/>
+                                                    <circle cx="180" cy="110" r="15"/>
+                                                    <circle cx="230" cy="40" r="15"/>
+                                                    <circle cx="335" cy="40" r="15"/>
+                                                    <circle cx="415" cy="110" r="15"/>
+                                                    <circle cx="335" cy="180" r="15"/>
+                                                    <circle cx="230" cy="180" r="15"/>
+                                                    <circle cx="125" cy="180" r="15"/>
+                                                </g>
+                                                <g font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central" class="fill-slate-900 dark:fill-white">
+                                                    <text x="45" y="110">v₀</text>
+                                                    <text x="125" y="40">v₁</text>
+                                                    <text x="180" y="110">v₂</text>
+                                                    <text x="230" y="40">v₃</text>
+                                                    <text x="335" y="40">v₄</text>
+                                                    <text x="415" y="110">v₅</text>
+                                                    <text x="335" y="180">v₆</text>
+                                                    <text x="230" y="180">v₇</text>
+                                                    <text x="125" y="180">v₈</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                        <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">OR</span>
+                        <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-item" data-qtopics="chromatic traversal">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex gap-3 w-full">
+                                <span class="font-bold text-slate-900 dark:text-white">11.</span>
+                                <div class="space-y-2.5 w-full text-slate-700 dark:text-slate-200">
+                                    <div class="flex justify-between gap-4">
+                                        <p><strong class="text-slate-900 dark:text-white">(a)</strong> Explain about the Four-Color Problem.</p>
+                                        <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[5M]</span>
+                                    </div>
+                                    <div class="flex justify-between gap-4">
+                                        <p><strong class="text-slate-900 dark:text-white">(b)</strong> Explain and illustrate DFS and BFS with examples.</p>
+                                        <span class="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">[5M]</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <p class="text-lg font-bold text-slate-900 dark:text-white">No matching questions found</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try clearing your search term or switching back to "All Papers".</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+        Discrete Mathematics • Unit V (Graph Theory) Question Bank • Compiled from all 9 Question Papers
+    </footer>
+
+    <!-- Interactive Filtering, Search & Dark Mode Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const searchInput = document.getElementById('searchInput');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const paperCards = document.querySelectorAll('.paper-card');
+            const resultCount = document.getElementById('resultCount');
+            const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+            const emptyState = document.getElementById('emptyState');
+
+            let activeFilter = 'all';
+            let searchQuery = '';
+
+            // Respect system theme on initial load
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                htmlEl.classList.remove('light');
+                htmlEl.classList.add('dark');
+            }
+
+            // Dark/Light Mode Toggle
+            themeToggle.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                htmlEl.classList.toggle('light');
+            });
+
+            // Filter & Search Update Function
+            function updateDisplay() {
+                let visibleCount = 0;
+
+                paperCards.forEach(card => {
+                    const cardTopics = card.getAttribute('data-topics') || '';
+                    const cardText = card.textContent.toLowerCase();
+
+                    const matchesTopic = activeFilter === 'all' || cardTopics.includes(activeFilter);
+                    const matchesSearch = !searchQuery || cardText.includes(searchQuery);
+
+                    if (matchesTopic && matchesSearch) {
+                        card.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                // Update status bar & empty state
+                if (visibleCount === 0) {
+                    emptyState.classList.remove('hidden');
+                    resultCount.textContent = '0 papers matched';
+                } else {
+                    emptyState.classList.add('hidden');
+                    resultCount.textContent = `Showing ${visibleCount} of ${paperCards.length} question papers`;
+                }
+
+                if (activeFilter !== 'all' || searchQuery !== '') {
+                    resetFiltersBtn.classList.remove('hidden');
+                } else {
+                    resetFiltersBtn.classList.add('hidden');
+                }
+            }
+
+            // Filter Tab Click Handlers
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-300');
+                    });
+
+                    btn.classList.remove('bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-300');
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+                    activeFilter = btn.getAttribute('data-filter');
+                    updateDisplay();
+                });
+            });
+
+            // Live Search Input
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                updateDisplay();
+            });
+
+            // Reset Filters
+            resetFiltersBtn.addEventListener('click', () => {
+                activeFilter = 'all';
+                searchQuery = '';
+                searchInput.value = '';
+                filterBtns[0].click();
+            });
+        });
+    </script>
+</body>
+</html>
